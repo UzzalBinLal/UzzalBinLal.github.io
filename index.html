@@ -574,6 +574,16 @@ body>main:not(.lal-route)>section:not(.hero){display:block!important;background:
 @media(max-width:560px){.apps>.module-card.card .module-top h3{font-size:12px!important}}
 </style>
 
+
+<style id="lal-restore-direct-module-access">
+/* Restore direct module launch controls; remove grouped/preview-only presentation. */
+.apps>.module-group-heading{display:none!important}
+.apps .module-card .module-actions{display:flex!important;visibility:visible!important;opacity:1!important;margin-top:14px!important;position:relative!important;z-index:3!important}
+.apps .module-card .module-actions .action{display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;min-height:42px!important;width:100%!important;cursor:pointer!important}
+.apps .module-card details{display:block!important;visibility:visible!important}
+#lalDeveloperButton{display:none!important}
+@media(max-width:560px){.apps{grid-template-columns:1fr!important}.apps .module-card .module-actions .action{min-height:44px!important}}
+</style>
 </head>
 <body>
 <div class="top-glow"></div>
