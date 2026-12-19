@@ -629,7 +629,7 @@ body>main:not(.lal-route)>section:not(.hero){display:block!important;background:
         <div class="module-subtitle" data-bn="স্টক • ক্রয়-বিক্রয় • বাকি • লাভ" data-en="Stock • Purchase & Sales • Dues • Profit">স্টক • ক্রয়-বিক্রয় • বাকি • লাভ</div>
         <p class="module-short" data-bn="এক ব্যাগ থেকে এক ট্রাক—পাইকারি ও খুচরা বিক্রির হিসাব একসঙ্গে সাজানোর পরিকল্পনা।" data-en="Plan to manage wholesale and retail records, from a single bag to a full truckload.">এক ব্যাগ থেকে এক ট্রাক—পাইকারি ও খুচরা বিক্রির হিসাব একসঙ্গে সাজানোর পরিকল্পনা।</p>
         <details><summary data-bn="বিস্তারিত পড়ুন" data-en="Read details">বিস্তারিত পড়ুন</summary><div class="module-quote" data-bn="“এক ব্যাগ থেকে এক ট্রাক—খুচরা ও পাইকারি হিসাব একসাথে। স্টক, বাকি, চালান ও লাভের হিসাব সহজে গুছিয়ে রাখার লক্ষ্য, যাতে খাতার ওপর নির্ভরতা কমে।”" data-en="“From one bag to a truckload—keep retail and wholesale records together. Organize stock, customer dues, invoices and profit to reduce dependence on paper ledgers.”">“এক ব্যাগ থেকে এক ট্রাক—খুচরা ও পাইকারি হিসাব একসাথে। স্টক, বাকি, চালান ও লাভের হিসাব সহজে গুছিয়ে রাখার লক্ষ্য, যাতে খাতার ওপর নির্ভরতা কমে।”</div></details>
-        <div class="module-actions"><a class="action" href="rod-cement.html"><span data-bn="ডেমো দেখুন ও ডাউনলোড" data-en="View Demo &amp; Download">ডেমো দেখুন ও ডাউনলোড</span> <span aria-hidden="true">↗</span></a></div>
+        <div class="module-actions"><a class="action" href="rod-cement.html"><span data-bn="সিস্টেম চালু করুন" data-en="View Demo &amp; Download">ডেমো দেখুন ও ডাউনলোড</span> <span aria-hidden="true">↗</span></a></div>
       </article>
 
       <article class="card module-card">
@@ -866,134 +866,7 @@ setLanguage(savedLanguage);
 </script>
 
 
-<script id="lal-detail-pages">
-(function(){
-  const qs=new URLSearchParams(location.search);
-  const cards=Array.from(document.querySelectorAll('.module-card'));
-  const slugify=s=>(s||'module').toLowerCase().normalize('NFKD').replace(/[^a-z0-9\u0980-\u09ff]+/g,'-').replace(/^-|-$/g,'')||'module';
-  const modules=cards.map((card,index)=>{
-    const title=card.querySelector('h3')?.textContent.trim()||('মডিউল '+(index+1));
-    const icon=card.querySelector('.app-icon')?.textContent.trim()||'▣';
-    const subtitle=card.querySelector('.module-subtitle')?.textContent.trim()||'LAL DIGITAL SERVICES';
-    const description=card.querySelector('.module-short')?.textContent.trim()||'এই মডিউলের বিস্তারিত তথ্য প্রস্তুত করা হচ্ছে।';
-    const quote=card.querySelector('.module-quote')?.textContent.trim()||'';
-    const oldLink=card.querySelector('.module-actions a[href]');
-    const source=oldLink?.getAttribute('href')||'';
-    const slug=slugify(title)+'-'+(index+1);
-    const available=!!(source && source.trim() && source.trim()!=='#' && !/^javascript:/i.test(source.trim()));
-    return {card,title,icon,subtitle,description,quote,source,slug,available,index};
-  });
-  function addDeveloperButton(){
-    const right=document.querySelector('.header-right');
-    if(!right||document.getElementById('lalDeveloperButton'))return;
-    const b=document.createElement('a');b.id='lalDeveloperButton';b.className='route-button';b.href='?developer=1';b.textContent='⚙ ডেভেলপার সেটিংস';
-    b.style.cssText='min-height:34px;padding:7px 10px;font-size:11px;border-radius:9px;white-space:nowrap';
-    right.appendChild(b);
-  }
-  function contactUrl(m){
-    const msg='আসসালামু আলাইকুম। আমি '+m.title+' মডিউলটি ব্যবহার করতে আগ্রহী। বিস্তারিত, মূল্য, পেমেন্ট এবং ইনস্টলেশন পদ্ধতি জানাবেন।';
-    return 'https://wa.me/8801711167661?text='+encodeURIComponent(msg);
-  }
-  function makeRoute(){
-    const main=document.querySelector('body > main');
-    const footer=document.querySelector('footer');
-    if(main)main.style.display='none';
-    if(footer)footer.style.display='none';
-    const page=document.createElement('main');page.className='lal-route';page.id='lal-route';
-    document.querySelector('header')?.insertAdjacentElement('afterend',page);
-    return page;
-  }
-  function homeLink(){return '<a class="route-back" href="/">← মূল ওয়েবসাইটে ফিরে যান</a>';}
-  function renderModule(m){
-    const page=makeRoute();
-    const features=(m.subtitle.split(/[•|,]/).map(x=>x.trim()).filter(x=>x&&x!=='LAL DIGITAL SERVICES'));
-    const steps=[
-      'মডিউলটির পরিচিতি ও আপনার প্রতিষ্ঠানের প্রয়োজন অনুযায়ী সেটআপের বিষয়গুলো ডেভেলপারের সঙ্গে নিশ্চিত করুন।',
-      'প্রতিষ্ঠানের নাম, ঠিকানা, যোগাযোগের তথ্য এবং প্রয়োজনীয় প্রাথমিক সেটিংস নির্ধারণ করুন।',
-      'মডিউল অনুযায়ী পণ্য, গ্রাহক, সেবা বা অন্যান্য প্রয়োজনীয় তথ্য যুক্ত করুন।',
-      'দৈনন্দিন কাজের সময় এন্ট্রি, হিসাব ও প্রয়োজনীয় নথি সংরক্ষণ করুন।',
-      'রিপোর্ট ও ব্যাকআপের ব্যবস্থা বুঝে নিয়ে ব্যবহার শুরু করুন।'
-    ];
-    const status=m.available?'এই মডিউলের একটি লিংক বা ডেমো রেফারেন্স পাওয়া গেছে; পূর্ণাঙ্গ ইনস্টলেশন ও লাইসেন্স ডেভেলপারের মাধ্যমে নিশ্চিত হবে।':'এই মডিউলটি পরিকল্পনা/উন্নয়ন পর্যায়ে রয়েছে। প্রস্তুত হলে ডেভেলপার জানাবেন।';
-    page.innerHTML=
-      '<div class="route-top">'+homeLink()+'<span class="route-kicker">LAL DIGITAL SERVICES / MODULE DETAILS</span></div>'+
-      '<section class="route-hero"><div class="route-title-row"><div class="route-icon"></div><div><h1></h1><div class="route-subtitle"></div></div></div><p class="route-description"></p><span class="route-status"></span>'+
-      '<div class="route-actions"><a class="route-button contact-developer" target="_blank" rel="noopener">ডেভেলপারের সঙ্গে যোগাযোগ / মূল্য জানুন</a><a class="route-button light" href="mailto:mslalenterprise@gmail.com?subject='+encodeURIComponent('LAL Digital Services - '+m.title)+'">ইমেইল করুন</a></div>'+
-      '<div class="route-note">ভিজিটররা এই পেজে মডিউলের কাজ ও সুবিধা দেখতে পারবেন। সরাসরি ডাউনলোড বা ইনস্টল সুবিধা এখানে দেওয়া হচ্ছে না। যাচাই করা পেমেন্টের পর ডেভেলপার গ্রাহককে আলাদা ইনস্টলেশন/ডাউনলোড লিংক দেবেন।</div></section>'+
-      '<div class="route-grid"><section class="route-panel"><h2>এই মডিউলে যে কাজগুলো অন্তর্ভুক্ত</h2><ul class="route-list feature-list"></ul></section>'+
-      '<section class="route-panel"><h2>ব্যবহারের ধারাবাহিক ধাপ</h2><div class="route-steps"></div></section></div>'+
-      '<section class="route-panel" style="margin-top:14px"><h2>ব্যবহার ও সরবরাহ পদ্ধতি</h2><ol class="route-list"><li>মডিউলের বিস্তারিত দেখে প্রয়োজনীয়তা নিশ্চিত করুন।</li><li>ডেভেলপারের সঙ্গে যোগাযোগ করে মূল্য ও পেমেন্ট পদ্ধতি জেনে নিন।</li><li>পেমেন্ট যাচাই হলে ডেভেলপার আপনার প্রতিষ্ঠানের জন্য নির্দিষ্ট লিংক প্রস্তুত করবেন।</li><li>প্রাপ্ত লিংক দিয়ে নির্ধারিত মডিউল ডাউনলোড/ইনস্টল করুন।</li><li>প্রয়োজনে ডেভেলপারের কাছ থেকে প্রাথমিক সেটআপ সহায়তা নিন।</li></ol></section>';
-    page.querySelector('.route-icon').textContent=m.icon;
-    page.querySelector('h1').textContent=m.title;
-    page.querySelector('.route-subtitle').textContent=m.subtitle;
-    page.querySelector('.route-description').textContent=m.description+(m.quote?' '+m.quote:'');
-    page.querySelector('.route-status').textContent=status;
-    page.querySelector('.contact-developer').href=contactUrl(m);
-    const ul=page.querySelector('.feature-list');
-    (features.length?features:['প্রতিষ্ঠানের প্রয়োজন অনুযায়ী প্রাথমিক সেটআপ','দৈনন্দিন তথ্য ব্যবস্থাপনা','রিপোর্ট ও প্রয়োজনীয় হিসাব','ডেটা সংরক্ষণ ও ব্যাকআপ']).forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li);});
-    const stepBox=page.querySelector('.route-steps');
-    steps.forEach(x=>{const d=document.createElement('div');d.className='route-step';d.textContent=x;stepBox.appendChild(d);});
-    document.title=m.title+' | LAL Digital Services';
-  }
-  function renderDeveloper(){
-    const page=makeRoute();
-    page.innerHTML='<div class="route-top">'+homeLink()+'<span class="route-kicker">DEVELOPER CONTROL DESK</span></div>'+
-      '<section class="route-hero"><div class="route-title-row"><div class="route-icon">⚙</div><div><h1>ডেভেলপার সেটিংস</h1><div class="route-subtitle">শুধুমাত্র অনুমোদিত ডেভেলপারের জন্য</div></div></div>'+
-      '<p class="route-description">মডিউল, গ্রাহকের পেমেন্ট যাচাই এবং একবার ব্যবহারযোগ্য ডাউনলোড লিংক পরিচালনার জন্য নিরাপদ ডেভেলপার লগইন প্রয়োজন।</p></section>'+
-      '<section class="route-panel" style="margin-top:14px"><div class="dev-lock-note"><b>নিরাপত্তা অবস্থা:</b> মূল ওয়েবসাইট GitHub Pages-এ আছে। নিরাপদ Developer Login ও একবার ব্যবহারযোগ্য লিংক চালু করার Backend কোড আলাদা Private GitHub Repository-তে প্রস্তুত আছে। কিন্তু Render-এ সার্ভার ও PostgreSQL এখনো Deploy/সংযুক্ত হয়নি। তাই এই পেজে এখনো কোনো গোপন নিয়ন্ত্রণ বা লিংক ইস্যু খোলা হচ্ছে না।</div>'+
-      '<div class="route-actions"><button type="button" class="route-button light" disabled>Google দিয়ে ডেভেলপার লগইন — Backend চালুর অপেক্ষায়</button><a class="route-button" href="mailto:mslalenterprise@gmail.com?subject=LAL%20Digital%20Services%20Developer%20Setup">ডেভেলপার ইমেইল</a></div>'+
-      '<div class="route-note">নিরাপদ লগইন চালু হলে অনুমোদিত Google অ্যাকাউন্ট দিয়েই প্রবেশ করা যাবে। সাধারণ ভিজিটর বা গ্রাহক মডিউল নিয়ন্ত্রণ, পেমেন্ট যাচাই কিংবা ডাউনলোড লিংক তৈরি করতে পারবেন না।</div></section>'+
-      '<div class="route-grid"><section class="route-panel"><h2>ডেভেলপার কন্ট্রোল</h2><ul class="route-list"><li>মডিউল চালু/বন্ধ ও প্রকাশনার অবস্থা নিয়ন্ত্রণ</li><li>গ্রাহক ও পেমেন্ট যাচাইয়ের তথ্য দেখা</li><li>নির্দিষ্ট মডিউলের জন্য একবার ব্যবহারযোগ্য লিংক তৈরি</li><li>লিংকের মেয়াদ, ব্যবহার ও বাতিলের অবস্থা দেখা</li><li>প্রয়োজনে লিংক বাতিল করা</li></ul></section>'+
-      '<section class="route-panel"><h2>গ্রাহকের জন্য সরবরাহ পদ্ধতি</h2><ol class="route-list"><li>গ্রাহক মডিউলের বিস্তারিত পেজ থেকে যোগাযোগ করবেন।</li><li>ডেভেলপার মূল্য ও পেমেন্ট নিশ্চিত করবেন।</li><li>পেমেন্ট যাচাই হলে নির্দিষ্ট প্যাকেজের লিংক তৈরি হবে।</li><li>লিংক একবার সফলভাবে ব্যবহার হলে স্বয়ংক্রিয়ভাবে বাতিল হবে।</li><li>গ্রাহক ডাউনলোড করে ইনস্টল করবেন।</li></ol></section></div>'+
-      '<section class="route-panel" style="margin-top:14px"><h2>সব মডিউল — ডেভেলপার তালিকা</h2><div style="overflow-x:auto"><table class="dev-table"><thead><tr><th>মডিউল</th><th>বর্তমান অবস্থা</th><th>বিস্তারিত</th></tr></thead><tbody id="lalDeveloperModuleRows"></tbody></table></div></section>';
-    const rows=page.querySelector('#lalDeveloperModuleRows');
-    modules.forEach(m=>{const tr=document.createElement('tr');const a=document.createElement('a');a.href='?module='+encodeURIComponent(m.slug);a.textContent='পেজ দেখুন';a.style.color='#8e3048';const td1=document.createElement('td');td1.textContent=m.title;const td2=document.createElement('td');td2.textContent=m.available?'ডেমো/লিংক রেফারেন্স আছে':'পরিকল্পিত/উন্নয়নাধীন';const td3=document.createElement('td');td3.appendChild(a);tr.append(td1,td2,td3);rows.appendChild(tr);});
-    document.title='ডেভেলপার সেটিংস | LAL Digital Services';
-  }
-  function arrangeModuleGroups(){
-    const grid=document.querySelector('.apps');
-    if(!grid)return;
-    const working=modules.filter(m=>m.available);
-    const planned=modules.filter(m=>!m.available);
-    const fragment=document.createDocumentFragment();
-    const heading=(label,kind)=>{
-      const h=document.createElement('div');
-      h.className='module-group-heading '+kind;
-      h.textContent=label;
-      return h;
-    };
-    if(working.length){
-      fragment.appendChild(heading('✓ লিংক/ডেমো সংযুক্ত মডিউল ('+working.length+')','ready-heading'));
-      working.forEach(m=>{m.card.dataset.moduleStatus='ready';fragment.appendChild(m.card);});
-    }
-    if(planned.length){
-      fragment.appendChild(heading('◷ এখনো লিংক যুক্ত হয়নি — উন্নয়নাধীন ('+planned.length+')','planned-heading'));
-      planned.forEach(m=>{m.card.dataset.moduleStatus='planned';fragment.appendChild(m.card);});
-    }
-    grid.replaceChildren(fragment);
-  }
-  function init(){
-    arrangeModuleGroups();
-    addDeveloperButton();
-    modules.forEach(m=>{
-      const actions=m.card.querySelector('.module-actions');
-      if(!actions)return;
-      actions.innerHTML='';
-      const a=document.createElement('a');a.className='action';a.href='?module='+encodeURIComponent(m.slug);a.textContent=m.title+' এর বিস্তারিত';
-      actions.appendChild(a);
-      m.card.style.cursor='pointer';
-      m.card.addEventListener('click',e=>{if(e.target.closest('a,button,summary'))return;location.href=a.href;});
-      m.card.setAttribute('tabindex','0');
-      m.card.setAttribute('role','link');
-      m.card.addEventListener('keydown',e=>{if(e.key==='Enter'){location.href=a.href;}});
-    });
-    if(qs.get('developer')==='1'){renderDeveloper();return;}
-    const wanted=qs.get('module');
-    if(wanted){const m=modules.find(x=>x.slug===wanted);if(m){renderModule(m);return;}}
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
-</script>
+
 
 
 </body>
